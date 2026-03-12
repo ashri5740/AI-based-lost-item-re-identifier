@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LOST ITEM RE-IDENTIFIER</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>LOST ITEM RE-IDENTIFIER</h1>
+
+        {% if error_message %}
+            <div class="error">{{ error_message }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <br\>
+            <input type="submit" value="Search">
+        </form>
+
+        {% if results %}
+            <h2>Top {{ results | length }} Results:</h2>
+            <div class="results-grid">
+                {% for item in results %}
+                <div class="result-item">
+                    <img src="{{ url_for('static', filename='dataset_images/' + item.filename) }}" alt="{{ item.filename }}">
+                    <p>
+                        <strong>{{ item.filename }}</strong><br>
+                        Distance: {{ item.distance }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

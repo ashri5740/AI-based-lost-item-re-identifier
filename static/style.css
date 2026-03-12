@@ -1,0 +1,152 @@
+/* 🎨 Color Palette: Dark Mode - Emerald Accent */
+:root {
+    --primary-color: #ecf0f1;    /* Light Gray/White for Text */
+    --accent-color: #2ecc71;     /* Emerald Green for Accents, Buttons */
+    --background-color: #2c3e50; /* Deep Charcoal for main body background */
+    --card-background: #34495e;  /* Dark Slate for cards/results */
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: var(--card-background);
+    box-shadow: 0 10px 25px var(--shadow-color);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border for definition */
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.5em;
+    font-weight: 300; /* Lighter font weight for modern look */
+    border-bottom: 4px solid var(--accent-color);
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+h2 {
+    color: var(--accent-color);
+    margin-top: 30px;
+    font-weight: 400;
+}
+
+/* Form Styles */
+form {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #3f556d; /* Slightly lighter dark background for the form */
+    border-radius: 10px;
+}
+input[type="file"] {
+    flex-grow: 1;
+    color: var(--primary-color);
+    background-color: var(--card-background);
+    border: 1px solid var(--accent-color);
+    padding: 8px;
+    border-radius: 5px;
+}
+input[type="submit"] {
+    background-color: var(--accent-color);
+    color: var(--card-background); /* White text on button */
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.1s;
+    box-shadow: 0 4px 8px rgba(46, 204, 113, 0.3);
+}
+input[type="submit"]:hover {
+    background-color: #27ae60; /* Slightly darker green on hover */
+    transform: translateY(-2px);
+}
+
+/* Query Image Display */
+.query-image-box {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 2px solid var(--accent-color);
+    border-radius: 12px;
+    background-color: #3f556d;
+}
+.query-image-box img {
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.5); /* Glowing effect */
+}
+
+/* Results Grid */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+.result-item {
+    background-color: #3f556d; /* Darker card background */
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.result-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-color);
+    background-color: #4a627a;
+}
+.result-item img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #5d748f;
+}
+.result-item p {
+    margin: 5px 0;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.result-item strong {
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+.distance-text {
+    color: var(--accent-color); /* Use accent color for emphasis */
+    font-weight: bold;
+}
+
+/* Error Message */
+.error {
+    color: #e74c3c; /* Red color for errors */
+    font-weight: bold;
+    padding: 15px;
+    border: 2px solid #e74c3c;
+    background-color: #3f556d;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    text-align: center;
+}
